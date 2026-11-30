@@ -17,16 +17,21 @@
 
       :root {
         --bg: #0c0e12;
-        --panel: #14161a;
-        --panel-head: #1d2026;
-        --line: #2b2f38;
+        --editor: #1e1e1e;
+        --sidebar: #252526;
+        --activity: #333333;
+        --panel-head: #2d2d2d;
+        --term: #181818;
+        --line: #3a3d42;
         --text: #e8e6df;
         --dim: #8b93a3;
+        --gutter: #6e7681;
         --green: #7ee0a3;
         --amber: #f2c14e;
         --blue: #82aaff;
         --accent: #e08a4c;
-        --code-text: #d6d3c8;
+        --statusbar: #0e639c;
+        --code-text: #d4d4d4;
       }
 
       * { box-sizing: border-box; }
@@ -39,14 +44,23 @@
         -webkit-font-smoothing: antialiased;
       }
       .wrap {
-        max-width: 920px;
+        max-width: 1020px;
         margin: 0 auto;
         padding: clamp(14px, 4vw, 36px) clamp(12px, 3vw, 28px) 56px;
       }
+      .intro {
+        color: var(--dim);
+        font-size: 0.88rem;
+        line-height: 1.65;
+        margin: 0 0 16px;
+        max-width: 68ch;
+      }
+      .intro strong { color: var(--text); }
+      .intro code { color: var(--green); }
 
-      /* ---------- Window chrome (VS Code style) ---------- */
+      /* ---------- Window (VS Code style) ---------- */
       .window {
-        background: var(--panel);
+        background: var(--editor);
         border: 1px solid var(--line);
         border-radius: 10px;
         overflow: hidden;
@@ -58,7 +72,7 @@
         gap: 10px;
         background: var(--panel-head);
         border-bottom: 1px solid var(--line);
-        padding: 10px 14px;
+        padding: 9px 14px;
       }
       .dots { display: flex; gap: 7px; flex: none; }
       .dots span { width: 11px; height: 11px; border-radius: 50%; display: block; }
@@ -67,15 +81,200 @@
       .dots .d3 { background: #4caf6d; }
       .win-title {
         color: var(--dim);
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        margin: 0 auto;
+      }
+
+      .win-body { display: flex; align-items: stretch; }
+
+      /* Activity bar */
+      .activity {
+        width: 46px;
+        flex: none;
+        background: var(--activity);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 10px;
+        gap: 18px;
+      }
+      .activity svg { width: 21px; height: 21px; color: #858585; display: block; }
+      .activity .active { color: #ffffff; position: relative; }
+      .activity .active::before {
+        content: "";
+        position: absolute;
+        left: -12px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #ffffff;
+      }
+
+      /* Explorer */
+      .explorer {
+        width: 178px;
+        flex: none;
+        background: var(--sidebar);
+        border-right: 1px solid var(--line);
+        padding: 12px 0;
+        font-size: 0.78rem;
+      }
+      .explorer h3 {
+        margin: 0;
+        padding: 0 16px 8px;
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.09em;
+        color: var(--dim);
+      }
+      .explorer .folder {
+        padding: 3px 16px;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: 0.03em;
+      }
+      .explorer .file {
+        padding: 4px 16px 4px 30px;
+        color: var(--dim);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        white-space: nowrap;
+      }
+      .explorer .file.on { background: #37373d; color: var(--text); }
+      .py-badge {
+        background: #2b4a6f;
+        color: #ffd75f;
+        font-size: 0.62rem;
+        font-weight: 700;
+        padding: 1px 4px;
+        border-radius: 3px;
+        letter-spacing: 0.04em;
+        flex: none;
+      }
+      .md-badge {
+        background: #3d3d3d;
+        color: #9cdcfe;
+        font-size: 0.62rem;
+        font-weight: 700;
+        padding: 1px 4px;
+        border-radius: 3px;
+        flex: none;
+      }
+
+      .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+      /* Tabs + run toolbar */
+      .tabbar {
+        display: flex;
+        align-items: stretch;
+        flex-wrap: wrap;
+        background: #252526;
+        border-bottom: 1px solid var(--line);
+      }
+      .tab {
+        padding: 9px 16px;
+        font-size: 0.8rem;
+        color: var(--text);
+        background: var(--editor);
+        border-right: 1px solid var(--line);
+        border-top: 1px solid var(--accent);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .toolbar {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 10px;
+      }
+      .tool-btn {
+        font-family: inherit;
+        font-size: 0.76rem;
+        padding: 6px 12px;
+        min-height: 32px;
+        border-radius: 5px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .tool-btn:hover { border-color: var(--dim); }
+      .tool-btn:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .tool-btn.run {
+        background: #2ea043;
+        border-color: #2ea043;
+        color: #ffffff;
+        font-weight: 700;
+      }
+      .tool-btn.run:hover { background: #3fb950; border-color: #3fb950; }
+      .tool-btn svg { width: 11px; height: 11px; flex: none; }
+
+      /* ---------- Code editor ---------- */
+      .editor {
+        display: flex;
+        background: var(--editor);
+        font-size: 0.85rem;
+        line-height: 1.65;
+      }
+      .gutter {
+        flex: none;
+        padding: 16px 12px 16px 16px;
+        text-align: right;
+        color: var(--gutter);
+        user-select: none;
+        border-right: 1px solid #2b2b2b;
+        font-size: inherit;
+        line-height: inherit;
+      }
+      .gutter span { display: block; }
+      .gutter span.cur { color: #c6c6c6; }
+      .code-scroll { flex: 1; min-width: 0; overflow-x: auto; }
+      pre.code {
+        margin: 0;
+        padding: 16px 20px 16px 14px;
+        white-space: pre;
+        font-size: inherit;
+        line-height: inherit;
+        color: var(--code-text);
+        min-width: max-content;
+      }
+      pre.code .kw { color: #c586c0; }
+      pre.code .fn { color: #dcdcaa; }
+      pre.code .str { color: #ce9178; }
+      pre.code .num { color: #b5cea8; }
+      pre.code .builtin { color: #4ec9b0; }
+
+      /* ---------- Integrated terminal ---------- */
+      .terminal {
+        border-top: 1px solid var(--line);
+        background: var(--term);
+      }
+      .term-head {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        padding: 7px 14px;
+        border-bottom: 1px solid #2b2b2b;
+      }
+      .term-head .t-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.09em;
+        color: var(--text);
+        border-bottom: 1px solid var(--accent);
+        padding-bottom: 3px;
       }
       .term-status {
-        margin-left: auto;
-        flex: none;
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--dim);
@@ -86,37 +285,52 @@
       .term-status .lamp { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
       .term-status.running .lamp { background: var(--green); }
       .term-status.done .lamp { background: var(--amber); }
-
-      .tabbar {
+      .term-actions {
+        margin-left: auto;
         display: flex;
-        background: #101216;
-        border-bottom: 1px solid var(--line);
-      }
-      .tab {
-        padding: 9px 16px;
-        font-size: 0.8rem;
-        color: var(--text);
-        background: var(--panel);
-        border-right: 1px solid var(--line);
-        display: inline-flex;
         align-items: center;
+        flex-wrap: wrap;
         gap: 8px;
       }
-      .tab .py-badge {
-        background: #2b4a6f;
-        color: #ffd75f;
-        font-size: 0.66rem;
-        font-weight: 700;
-        padding: 1px 5px;
-        border-radius: 3px;
-        letter-spacing: 0.04em;
+      .mini-btn {
+        font-family: inherit;
+        font-size: 0.74rem;
+        padding: 5px 11px;
+        min-height: 30px;
+        border-radius: 5px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
       }
-
-      /* ---------- Terminal body ---------- */
+      .mini-btn:hover { border-color: var(--dim); }
+      .mini-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .mini-btn svg { width: 10px; height: 10px; flex: none; }
+      .speed-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.74rem;
+        color: var(--dim);
+      }
+      select {
+        font-family: inherit;
+        font-size: 0.78rem;
+        padding: 5px 8px;
+        border-radius: 5px;
+        border: 1px solid var(--line);
+        background: var(--term);
+        color: var(--text);
+        min-height: 32px;
+        cursor: pointer;
+      }
       .term-body {
-        padding: clamp(16px, 4vw, 28px);
-        min-height: 360px;
-        font-size: clamp(0.88rem, 2.7vw, 1.04rem);
+        padding: 16px 20px 20px;
+        min-height: 330px;
+        font-size: clamp(0.86rem, 2.6vw, 1rem);
         line-height: 1.9;
       }
       .cmd-line { color: var(--dim); margin-bottom: 14px; word-break: break-all; }
@@ -139,57 +353,17 @@
         .cursor { animation: none; }
       }
 
-      /* ---------- Controls ---------- */
-      .controls {
+      /* Status bar */
+      .statusbar {
+        background: var(--statusbar);
+        color: #ffffff;
+        font-size: 0.7rem;
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
-        align-items: center;
-        margin-top: 16px;
+        gap: 4px 18px;
+        padding: 5px 14px;
       }
-      .btn {
-        font-family: inherit;
-        font-size: 0.85rem;
-        font-weight: 500;
-        padding: 10px 18px;
-        border-radius: 6px;
-        border: 1px solid var(--line);
-        background: var(--panel);
-        color: var(--text);
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        min-height: 44px;
-      }
-      .btn:hover { border-color: var(--dim); }
-      .btn:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-      .btn.primary {
-        background: var(--green);
-        color: #0c0e12;
-        border-color: var(--green);
-        font-weight: 700;
-      }
-      .btn svg { width: 14px; height: 14px; flex: none; }
-      .speed-wrap {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 0.82rem;
-        color: var(--dim);
-        margin-left: auto;
-      }
-      select {
-        font-family: inherit;
-        font-size: 0.85rem;
-        padding: 8px 10px;
-        border-radius: 6px;
-        border: 1px solid var(--line);
-        background: var(--panel);
-        color: var(--text);
-        min-height: 44px;
-        cursor: pointer;
-      }
+      .statusbar .right { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; }
 
       /* ---------- Panels below ---------- */
       section.panel-sec { margin-top: 44px; }
@@ -207,49 +381,6 @@
         margin: 0 0 14px;
         max-width: 64ch;
       }
-      .code-box {
-        background: var(--panel);
-        border-radius: 10px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-      }
-      .code-bar {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 9px 14px;
-        background: var(--panel-head);
-        border-bottom: 1px solid var(--line);
-        color: var(--dim);
-        font-size: 0.8rem;
-      }
-      .code-bar .actions { margin-left: auto; display: flex; gap: 8px; }
-      .code-bar button {
-        font-family: inherit;
-        font-size: 0.78rem;
-        padding: 7px 13px;
-        min-height: 36px;
-        border-radius: 5px;
-        border: 1px solid var(--line);
-        background: transparent;
-        color: var(--text);
-        cursor: pointer;
-      }
-      .code-bar button:hover { border-color: var(--dim); }
-      pre.code {
-        margin: 0;
-        padding: 18px;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-        font-size: 0.82rem;
-        line-height: 1.7;
-        color: var(--code-text);
-      }
-      pre.code .kw { color: #c792ea; }
-      pre.code .fn { color: var(--blue); }
-      pre.code .str { color: #c3e88d; }
-      pre.code .num { color: #f78c6c; }
-
       ol.steps {
         margin: 0;
         padding-left: 1.4em;
@@ -259,7 +390,7 @@
       }
       ol.steps strong { color: var(--text); }
       ol.steps code {
-        background: var(--panel);
+        background: var(--editor);
         border: 1px solid var(--line);
         color: var(--green);
         padding: 1px 7px;
@@ -280,68 +411,65 @@
       footer a { color: var(--blue); text-decoration: none; }
       footer a:hover { text-decoration: underline; }
 
+      @media (max-width: 860px) {
+        .explorer { display: none; }
+      }
       @media (max-width: 560px) {
-        .speed-wrap { margin-left: 0; }
-        .term-body { min-height: 400px; }
+        .activity { display: none; }
+        .editor { font-size: 0.76rem; }
+        .gutter { padding-left: 10px; padding-right: 8px; }
+        pre.code { padding-right: 14px; }
+        .term-body { min-height: 380px; }
+        .term-actions { margin-left: 0; }
       }
     </style>
   </head>
   <body>
     <div class="wrap">
+      <p class="intro">
+        Ini file Python beneran — <strong>aksara.py</strong>. Baca kodenya kayak di editor,
+        terus tekan tombol <strong>Jalankan</strong> buat nge-run: puisinya diketik huruf
+        per huruf di terminal bawah, persis kayak script aslinya jalan.
+      </p>
+
       <div class="window">
         <div class="titlebar">
           <div class="dots" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
-          <div class="win-title">aksara — Visual Studio Code</div>
-          <div class="term-status" id="termStatus"><span class="lamp"></span><span id="termStatusText">Siap</span></div>
+          <div class="win-title">aksara.py — aksara — Visual Studio Code</div>
         </div>
-        <div class="tabbar" aria-hidden="true">
-          <span class="tab"><span class="py-badge">PY</span> aksara.py</span>
-        </div>
-        <div class="term-body" aria-label="Terminal yang menjalankan aksara.py dan mengetik puisi Aksara">
-          <div class="cmd-line"><span class="prompt">ferdiannsy@github</span>:~/aksara$ <span class="cmd">python aksara.py</span></div>
-          <div class="poem-title" id="poemTitle"></div>
-          <div id="poemLines"></div>
-          <div class="poem-credit" id="poemCredit"></div>
-        </div>
-      </div>
 
-      <div class="controls">
-        <button class="btn primary" id="btnReplay" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
-          Putar Ulang
-        </button>
-        <button class="btn" id="btnPause" type="button">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="pauseIcon"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>
-          <span id="pauseLabel">Jeda</span>
-        </button>
-        <button class="btn" id="btnSkip" type="button">Lewati ke Akhir</button>
-        <label class="speed-wrap" for="speedSel">
-          Kecepatan
-          <select id="speedSel">
-            <option value="0.5">0,5× — santai</option>
-            <option value="1" selected>1× — seperti aslinya</option>
-            <option value="2">2× — cepat</option>
-            <option value="4">4× — ngebut</option>
-          </select>
-        </label>
-      </div>
-
-      <section class="panel-sec">
-        <h2><span class="hash">#</span> Kode Python-nya</h2>
-        <p>
-          Di GitHub kode ini cuma bisa dibaca, makanya di atas puisinya jalan beneran.
-          Ini script yang sama persis — salin buat ditempel ke file sendiri, atau unduh
-          langsung sebagai aksara.py.
-        </p>
-        <div class="code-box">
-          <div class="code-bar">
-            <span>aksara.py</span>
-            <div class="actions">
-              <button type="button" id="btnCopy">Salin Kode</button>
-              <button type="button" id="btnDownload">Unduh .py</button>
-            </div>
+        <div class="win-body">
+          <div class="activity" aria-hidden="true">
+            <span class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6"/></svg></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-5 3-8.5 4.5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="6 3 20 12 6 21 6 3"/></svg>
           </div>
-          <pre class="code" id="codeView" aria-label="Kode sumber aksara.py">import sys
+
+          <div class="explorer" aria-hidden="true">
+            <h3>EXPLORER</h3>
+            <div class="folder">▾ AKSARA</div>
+            <div class="file on"><span class="py-badge">PY</span> aksara.py</div>
+            <div class="file"><span class="md-badge">MD</span> README.md</div>
+          </div>
+
+          <div class="main-col">
+            <div class="tabbar">
+              <span class="tab"><span class="py-badge">PY</span> aksara.py</span>
+              <div class="toolbar">
+                <button class="tool-btn copy" type="button" id="btnCopy">Salin Kode</button>
+                <button class="tool-btn dl" type="button" id="btnDownload">Unduh .py</button>
+                <button class="tool-btn run" type="button" id="btnRun">
+                  <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>
+                  Jalankan
+                </button>
+              </div>
+            </div>
+
+            <div class="editor">
+              <div class="gutter" id="lineGutter" aria-hidden="true"></div>
+              <div class="code-scroll">
+                <pre class="code" id="codeView" aria-label="Kode sumber Python aksara.py">import sys
 import time
 
 
@@ -371,14 +499,57 @@ def lirik():
 
 
 lirik()</pre>
+              </div>
+            </div>
+
+            <div class="terminal">
+              <div class="term-head">
+                <span class="t-label">TERMINAL</span>
+                <span class="term-status" id="termStatus"><span class="lamp"></span><span id="termStatusText">Siap</span></span>
+                <div class="term-actions">
+                  <button class="mini-btn" id="btnPause" type="button">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="pauseIcon"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>
+                    <span id="pauseLabel">Jeda</span>
+                  </button>
+                  <button class="mini-btn" id="btnSkip" type="button">Lewati ke Akhir</button>
+                  <label class="speed-wrap" for="speedSel">
+                    Kecepatan
+                    <select id="speedSel">
+                      <option value="0.5">0,5×</option>
+                      <option value="1" selected>1×</option>
+                      <option value="2">2×</option>
+                      <option value="4">4×</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+              <div class="term-body" aria-label="Terminal: output saat aksara.py dijalankan">
+                <div class="cmd-line"><span class="prompt">ferdiannsy@github</span>:~/aksara$ <span class="cmd">python aksara.py</span></div>
+                <div class="poem-title" id="poemTitle"></div>
+                <div id="poemLines"></div>
+                <div class="poem-credit" id="poemCredit"></div>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
+
+        <div class="statusbar" aria-hidden="true">
+          <span>main*</span>
+          <span>Python 3</span>
+          <div class="right">
+            <span>Ln 1, Col 1</span>
+            <span>Spasi: 4</span>
+            <span>UTF-8</span>
+            <span>LF</span>
+          </div>
+        </div>
+      </div>
 
       <section class="panel-sec">
         <h2><span class="hash">#</span> Cara jalanin di HP atau laptop sendiri</h2>
         <p>GitHub cuma tempat menyimpan kode, bukan tempat menjalankannya. Buat jalanin file-nya:</p>
         <ol class="steps">
-          <li>Unduh <strong>aksara.py</strong> dari tombol di atas.</li>
+          <li>Unduh <strong>aksara.py</strong> dari tombol Unduh .py di toolbar editor di atas.</li>
           <li>Di Android, buka aplikasi <strong>Pydroid 3</strong> (gratis di Play Store), buka file-nya, tekan tombol play. Di laptop, cukup install Python dari python.org.</li>
           <li>Di laptop, buka terminal di folder file-nya lalu ketik <code>python aksara.py</code> — puisinya mengetik sendiri, sekitar 23 detik.</li>
         </ol>
@@ -394,6 +565,70 @@ lirik()</pre>
       (function () {
         "use strict";
 
+        /* ---------- Code editor: highlight + line numbers ---------- */
+        var codeView = document.getElementById("codeView");
+        var PY = codeView.textContent.replace(/^\s+/, "").replace(/\s+$/, "") + "\n";
+
+        function highlight(src) {
+          var esc = src
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+          esc = esc.replace(/"([^"\n]*)"/g, '<span class="str">"$1"</span>');
+          esc = esc.replace(/\b(import|def|for|in|return)\b/g, '<span class="kw">$1</span>');
+          esc = esc.replace(/\b(print)\b/g, '<span class="builtin">$1</span>');
+          esc = esc.replace(/([A-Za-z_][A-Za-z0-9_.]*)(?=\()/g, '<span class="fn">$1</span>');
+          esc = esc.replace(/\b(0\.\d+)\b/g, '<span class="num">$1</span>');
+          return esc;
+        }
+        var plainLines = PY.replace(/\n$/, "").split("\n");
+        codeView.innerHTML = highlight(PY.replace(/\n$/, ""));
+
+        var gutter = document.getElementById("lineGutter");
+        var ghtml = "";
+        for (var n = 1; n <= plainLines.length; n++) {
+          ghtml += '<span' + (n === 1 ? ' class="cur"' : "") + ">" + n + "</span>";
+        }
+        gutter.innerHTML = ghtml;
+
+        /* ---------- Copy / download ---------- */
+        var btnCopy = document.getElementById("btnCopy");
+        btnCopy.addEventListener("click", function () {
+          function done() {
+            btnCopy.textContent = "Tersalin ✓";
+            setTimeout(function () { btnCopy.textContent = "Salin Kode"; }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(PY).then(done, function () { fallbackCopy(done); });
+          } else {
+            fallbackCopy(done);
+          }
+        });
+        function fallbackCopy(done) {
+          var ta = document.createElement("textarea");
+          ta.value = PY;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+
+        document.getElementById("btnDownload").addEventListener("click", function () {
+          var blob = new Blob([PY], { type: "text/x-python" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "aksara.py";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+
+        /* ---------- Terminal typing engine ---------- */
         var TITLE = "Aksara - r.ab";
         var LINES = [
           "Aku sudah terlalu jauh masuk kedalam",
@@ -414,7 +649,7 @@ lirik()</pre>
         var creditEl = document.getElementById("poemCredit");
         var statusEl = document.getElementById("termStatus");
         var statusText = document.getElementById("termStatusText");
-        var btnReplay = document.getElementById("btnReplay");
+        var btnRun = document.getElementById("btnRun");
         var btnPause = document.getElementById("btnPause");
         var pauseLabel = document.getElementById("pauseLabel");
         var pauseIcon = document.getElementById("pauseIcon");
@@ -492,6 +727,14 @@ lirik()</pre>
           creditEl.textContent = CREDIT;
         }
 
+        function setPauseIcon() {
+          if (state === "paused") {
+            pauseIcon.innerHTML = '<path d="M4 2l9 6-9 6z"/>';
+          } else {
+            pauseIcon.innerHTML = '<path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/>';
+          }
+        }
+
         function finishAll() {
           clearTimers();
           renderFull();
@@ -546,14 +789,6 @@ lirik()</pre>
           }
         }
 
-        function setPauseIcon() {
-          if (state === "paused") {
-            pauseIcon.innerHTML = '<path d="M4 2l9 6-9 6z"/>';
-          } else {
-            pauseIcon.innerHTML = '<path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/>';
-          }
-        }
-
         btnPause.addEventListener("click", function () {
           if (state === "running") {
             state = "paused";
@@ -570,63 +805,10 @@ lirik()</pre>
           }
         });
 
-        btnReplay.addEventListener("click", run);
+        btnRun.addEventListener("click", run);
         btnSkip.addEventListener("click", finishAll);
         speedSel.addEventListener("change", function () {
           speed = parseFloat(speedSel.value) || 1;
-        });
-
-        /* ---------- Code block ---------- */
-        var codeView = document.getElementById("codeView");
-        var PY = codeView.textContent.replace(/^\s+/, "").replace(/\s+$/, "") + "\n";
-
-        function highlight(src) {
-          var esc = src
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-          esc = esc.replace(/"([^"\n]*)"/g, '<span class="str">"$1"</span>');
-          esc = esc.replace(/\b(import|def|for|in|return)\b/g, '<span class="kw">$1</span>');
-          esc = esc.replace(/([A-Za-z_][A-Za-z0-9_.]*)(?=\()/g, '<span class="fn">$1</span>');
-          esc = esc.replace(/\b(0\.\d+)\b/g, '<span class="num">$1</span>');
-          return esc;
-        }
-        codeView.innerHTML = highlight(PY.replace(/\n$/, ""));
-
-        var btnCopy = document.getElementById("btnCopy");
-        btnCopy.addEventListener("click", function () {
-          function done() {
-            btnCopy.textContent = "Tersalin ✓";
-            setTimeout(function () { btnCopy.textContent = "Salin Kode"; }, 2000);
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(PY).then(done, function () { fallbackCopy(done); });
-          } else {
-            fallbackCopy(done);
-          }
-        });
-        function fallbackCopy(done) {
-          var ta = document.createElement("textarea");
-          ta.value = PY;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand("copy"); } catch (e) {}
-          document.body.removeChild(ta);
-          done();
-        }
-
-        document.getElementById("btnDownload").addEventListener("click", function () {
-          var blob = new Blob([PY], { type: "text/x-python" });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url;
-          a.download = "aksara.py";
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
         });
 
         /* ---------- Start ---------- */
@@ -634,7 +816,8 @@ lirik()</pre>
         if (reduceMotion) {
           finishAll();
         } else {
-          later(run, 600);
+          placeCursor(titleEl);
+          later(run, 900);
         }
       })();
     </script>
